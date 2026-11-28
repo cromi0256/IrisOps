@@ -16,4 +16,4 @@ RUN uv sync --frozen --no-dev
 
 EXPOSE 8000 8501
 
-CMD ["uvicorn", "irisops.app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn irisops.app:app --host 127.0.0.1 --port 8000 & exec streamlit run src/irisops/web.py --server.address 0.0.0.0 --server.port ${PORT:-8501}"]
