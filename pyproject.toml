@@ -1,0 +1,26 @@
+[project]
+name = "irisops"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "김영환", email = "cromi0256@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.165.0",
+    "interpret>=0.7.8",
+    "kaleido>=1",
+    "matplotlib>=3.11.2",
+    "scikit-learn>=1.9.1",
+    "shap>=0.54.1",
+    "streamlit>=1.67.0",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+irisops = "irisops:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
