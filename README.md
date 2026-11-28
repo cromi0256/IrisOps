@@ -1,10 +1,12 @@
 # IrisOps
-
 Iris 데이터셋을 기반으로 품종 분류, 이상치 탐지, 그리고 예측 결과에 대한 설명 가능성(XAI)을 제공하는 ML 서비스입니다.
 
 FastAPI 백엔드와 Streamlit 대시보드로 구성되어 있으며, 사용자는 웹 UI에서 4가지 피처 값을 입력해 실시간 예측 및 시각화된 설명 결과를 확인할 수 있습니다.
 
 Render 플랫폼을 통해 도커 이미지로 배포했기에(무료), 유휴 시 서버가 다운되므로 웹페이지 접속에 시간이 다소 걸립니다.
+
+## Workflow
+![image](https://github.com/cromi0256/IrisOps/blob/master/workflow.png)
 
 ### 아이리스(Iris) 품종별 대표 샘플 데이터 (단위: cm)
 
