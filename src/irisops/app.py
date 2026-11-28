@@ -59,7 +59,7 @@ class IrisFeatures(BaseModel):
 class EbmPrediction(BaseModel):
     target: int
     target_name: str
-    probabilities: dict[str, float]
+    local_explain_plotly_json: str
 
 
 class AnomalyPrediction(BaseModel):
@@ -129,10 +129,8 @@ def predict(features: IrisFeatures) -> PredictResponse:
     explainer = _models["shap"]
 
     target = int(ebm.predict(x)[0])
-    probas = ebm.predict_proba(x)[0]
-    probabilities = {
-        name: float(prob) for name, prob in zip(IRIS_TARGET_NAMES, probas)
-    }
+    local_explain_fig = ebm.explain_local(x).visualize(0)
+    local_explain_plotly_json = local_explain_fig.to_json()
 
     score = float(anomaly.score_samples(x)[0])
     is_anomaly = bool(anomaly.predict(x)[0] == -1)
@@ -144,7 +142,7 @@ def predict(features: IrisFeatures) -> PredictResponse:
         ebm=EbmPrediction(
             target=target,
             target_name=IRIS_TARGET_NAMES[target],
-            probabilities=probabilities,
+            local_explain_plotly_json=local_explain_plotly_json,
         ),
         anomaly=AnomalyPrediction(
             score=score,

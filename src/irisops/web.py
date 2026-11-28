@@ -1,6 +1,7 @@
 import base64
 import os
 
+import plotly.io as pio
 import requests
 import streamlit as st
 
@@ -55,16 +56,9 @@ if submitted:
             label="예측 품종 (target)",
             value=f"{ebm['target_name']} ({ebm['target']})",
         )
-        st.write("클래스별 예측 확률 (`predict_proba`)")
-        st.bar_chart(ebm["probabilities"])
-        st.dataframe(
-            [
-                {"품종": name, "확률": round(prob, 4)}
-                for name, prob in ebm["probabilities"].items()
-            ],
-            use_container_width=True,
-            hide_index=True,
-        )
+        st.write("EBM Local Explanation")
+        local_explain_fig = pio.from_json(ebm["local_explain_plotly_json"])
+        st.plotly_chart(local_explain_fig, use_container_width=True)
 
     with col2:
         st.subheader("2. Anomaly 탐지 결과")
