@@ -1,9 +1,11 @@
 # IrisOps
-Iris 데이터셋을 기반으로 품종 분류, 이상치 탐지, 그리고 예측 결과에 대한 설명 가능성(XAI)을 제공하는 ML 서비스입니다.
+Iris 데이터셋을 기반으로 품종 분류, 이상치 탐지, 그리고 예측 결과에 대한 설명 가능성(XAI)을 제공하는 ML 웹 서비스입니다.
 
 FastAPI 백엔드와 Streamlit 대시보드로 구성되어 있으며, 사용자는 웹 UI에서 4가지 피처 값을 입력해 실시간 예측 및 시각화된 설명 결과를 확인할 수 있습니다.
 
-하이퍼스케일러 중 하나인 GCP의 서버리스 컴퓨팅을 사용하여, GitHub 저장소와 연동된 레포지트리로 배포합니다.
+로컬 환경에서 테스팅 후 애플리케이션을 도커로 컨테이너화 하여 배포합니다.
+
+하이퍼스케일러중 하나인 GCP의 서버리스 컴퓨팅을 사용하여, GitHub 저장소와 연동된 레포지트리로 배포(지속적 배포)합니다.
 
 ## Workflow
 ![image](https://github.com/cromi0256/IrisOps/blob/master/workflow.png)
@@ -311,6 +313,7 @@ CMD ["sh", "-c", "uvicorn irisops.app:app --host 127.0.0.1 --port 8000 & exec st
 # 단계 2,3 의 마지막 명령어로 컨테이너는 가상환경에서 서비스를 실행
 ```
 
+docker-compose.yml
 ```yml
 services:
   api:
@@ -344,13 +347,15 @@ services:
       api:
         condition: service_healthy
 ```
-Dockerfile을 기반으로 API 백엔드(api)와 웹 프론트엔드(web)를 각각 독립된 컨테이너로 분리하여 실행하고 연결하는 구성
+Dockerfile을 기반으로 API 백엔드(api)와 웹 프론트엔드(web)를 각각 독립된 컨테이너로 분리하여 의존성 순서로 실행하고 연결하는 구성
+
+...유휴 상태에 cpu가 모두 꺼지는 서버리스에는 효과가 없다(콜드 스타팅)
 
 ### 6. 서버리스 컴퓨팅(Cloud Run)
 하이퍼스케일러 중 하나인 GCP를 사용하여 원격 배포하는 과정:
 1. 구글 클라우드 콘솔에 접속: https://console.cloud.google.com/
 2. 프로젝트 정의 및 필요 api 활성화
-3. `gcloud` 콘솔에 접근 / 또는 메인메뉴의 Cloud Run에 접속
+3. `gcloud` 콘솔에 접근 / 또는 플랫폼 메인 메뉴의 Cloud Run에 접속
 4. 배포 설정
 ```bash
 gcloud run deploy irisops \
@@ -368,5 +373,5 @@ gcloud run deploy irisops \
 5. 추가 사항
 - CI/CD : 플랫폼 환경에서 gitHub와 연동하면 자동으로 CI/CD가 이루어짐
 - 예산안과 상한을 설정하여 과도한 지출 방지
-- 필요하다면 오토 스케일링 기능을 꺼 비용 절약
-- [us-central1](https://cloud.google.com/run/pricing?hl=ko) 일정 사용량 만큼 무료로 사용하는 방법
+- 트래픽이 거의 없으므로 유휴 시 인스턴스를 모두 꺼 비용 절약
+- [클라우드런 결제 정책](https://cloud.google.com/run/pricing?hl=ko)
