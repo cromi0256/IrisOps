@@ -3,7 +3,7 @@ Iris 데이터셋을 기반으로 품종 분류, 이상치 탐지, 그리고 예
 
 FastAPI 백엔드와 Streamlit 대시보드로 구성되어 있으며, 사용자는 웹 UI에서 4가지 피처 값을 입력해 실시간 예측 및 시각화된 설명 결과를 확인할 수 있습니다.
 
-Render 플랫폼을 통해 도커 이미지로 배포했기에(무료), 유휴 시 서버가 다운되므로 웹페이지 접속에 시간이 다소 걸립니다.
+하이퍼스케일러 중 하나인 GCP의 서버리스 컴퓨팅을 사용하여, GitHub 저장소와 연동된 레포지트리로 배포합니다.
 
 ## Workflow
 ![image](https://github.com/cromi0256/IrisOps/blob/master/workflow.png)
@@ -347,4 +347,26 @@ services:
 Dockerfile을 기반으로 API 백엔드(api)와 웹 프론트엔드(web)를 각각 독립된 컨테이너로 분리하여 실행하고 연결하는 구성
 
 ### 6. 서버리스 컴퓨팅(Cloud Run)
-하이퍼스케일러 중 하나인 GCP를 사용하여 원격 배포
+하이퍼스케일러 중 하나인 GCP를 사용하여 원격 배포하는 과정:
+1. 구글 클라우드 콘솔에 접속: https://console.cloud.google.com/
+2. 프로젝트 정의 및 필요 api 활성화
+3. `gcloud` 콘솔에 접근 / 또는 메인메뉴의 Cloud Run에 접속
+4. 배포 설정
+```bash
+gcloud run deploy irisops \
+  --source . \
+  --region asia-northeast3 \
+  --memory 1Gi \
+  --allow-unauthenticated
+```
+- 서비스 이름
+- 소스 파일 저장소
+- 리전(사용자와 가까울수록 유리하므로 서울로 설정)
+- 메모리 할당
+- public으로 공개하므로 모든 접근을 허용
+
+5. 추가 사항
+- CI/CD : 플랫폼 환경에서 gitHub와 연동하면 자동으로 CI/CD가 이루어짐
+- 예산안과 상한을 설정하여 과도한 지출 방지
+- 필요하다면 오토 스케일링 기능을 꺼 비용 절약
+- [us-central1](https://cloud.google.com/run/pricing?hl=ko) 일정 사용량 만큼 무료로 사용하는 방법
